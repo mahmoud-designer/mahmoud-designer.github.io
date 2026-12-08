@@ -1,7 +1,7 @@
 /* Mahmoud Abo Taha portfolio - offline service worker.
    Bump CACHE_VERSION when any precached file changes. Bump AUDIO_VERSION too
    when the recitation files change, so a stale audio entry can never match. */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const AUDIO_VERSION = '?v=5';
 const CACHE = 'mahmoud-portfolio-' + CACHE_VERSION;
 
@@ -71,6 +71,13 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
+  /* reset.html must always come from the network: it exists to wipe a stuck
+     device, so it is never precached, never cached and never served from cache. */
+  const path = new URL(req.url).pathname;
+  if (path === '/reset.html' || path.slice(-11) === '/reset.html') {
+    event.respondWith(fetch(new Request(req, { cache: 'no-store' })));
+    return;
+  }
   /* Pages: always try the network first so a deploy shows up on the next
      visit, and fall back to the cached page when offline. */
   if (req.mode === 'navigate') {
