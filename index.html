@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var s=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",s||(d?"dark":"light"));}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Abo Taha — Portfolio 2026</title>
+<meta name="description" content="Mahmoud Abo Taha, graphic designer in Sohag, Egypt. Social media design, photo compositing, posters and campaigns in Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- yellow loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-word">PORTFOLIO</span>
+    <span class="loader-bar"><i></i></span>
+  </div>
+</div>
+
+<!-- circular page transition -->
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" data-nav>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-word">MAHMOUD</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" data-nav>Home</a>
+    <a href="#about" data-nav>About</a>
+    <a href="#work" data-nav>Projects</a>
+    <a href="#contact" data-nav>Contact</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.2M12 19.1v2.2M2.7 12h2.2M19.1 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.7 8.7 0 1 0 11 11Z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <span class="hero-year">2026</span>
+      <h1 class="hero-type">
+        <span class="line">PORT</span>
+        <span class="line">FOLIO</span>
+      </h1>
+      <p class="hero-name">Mahmoud Abo Taha</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="id-card">
+        <span class="id-avatar">
+          <img loading="eager" fetchpriority="high" decoding="async" src="portrait.webp" alt="Mahmoud Abo Taha" width="115" height="115">
+        </span>
+        <span class="id-text">
+          <strong>Mahmoud Abo Taha</strong>
+          <span>Graphic designer · Sohag, Egypt</span>
+        </span>
+      </div>
+
+      <!-- cassette player -->
+      <button class="cassette" id="cassette" type="button" aria-pressed="false" aria-label="Play Surah Al-Baqarah, ayahs 124 to 134, recitation by Sheikh Mohamed Siddiq El-Minshawi">
+        <span class="cs-shell">
+          <span class="cs-label">
+            <span class="cs-reel"><i></i></span>
+            <span class="cs-window"></span>
+            <span class="cs-reel"><i></i></span>
+          </span>
+          <span class="cs-deck">
+            <span class="cs-hole"></span>
+            <span class="cs-hole"></span>
+          </span>
+          <span class="cs-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path class="ico-play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><g class="ico-pause" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></g></svg>
+          </span>
+        </span>
+        <span class="cs-meta">
+          <strong lang="ar" dir="rtl">سورة البقرة · الآيات ١٢٤–١٣٤ — الشيخ محمد صديق المنشاوي</strong>
+          <em>Surah Al-Baqarah, ayahs 124-134 · Sheikh Mohamed Siddiq El-Minshawi</em>
+          <span class="cs-hint" lang="ar" dir="rtl">دوس على الشريط يشغّل التلاوة</span>
+        </span>
+      </button>
+      <audio id="reciter" preload="none" aria-hidden="true"></audio>
+      <span class="cs-status" id="csStatus" role="status" aria-live="polite"></span>
+
+      <ul class="socials">
+        <li><a href="https://www.behance.net/mahmoudmohamed844" target="_blank" rel="noopener" aria-label="Behance">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9.1 6.3c1.6 0 2.8.2 3.6.7.8.5 1.2 1.2 1.2 2.3 0 .7-.2 1.2-.5 1.6-.3.4-.7.7-1.3 1 .8.2 1.4.6 1.8 1.1.4.5.6 1.1.6 1.9 0 .6-.1 1.1-.3 1.6-.2.5-.6.9-1 1.2-.5.3-1 .5-1.6.7-.6.1-1.3.2-2 .2H2V6.3h7.1Zm-.4 4.6c.5 0 .9-.1 1.2-.3.3-.2.5-.6.5-1.1 0-.3-.1-.6-.2-.7-.1-.2-.3-.3-.5-.4-.2-.1-.4-.1-.7-.2H5.1v2.7h3.6Zm.2 4.8c.3 0 .6 0 .9-.1.3-.1.5-.2.7-.4.2-.2.3-.5.3-.9 0-.7-.2-1.2-.6-1.4-.4-.3-.9-.4-1.6-.4H5.1v3.2h3.8Z"/><path d="M17.6 7.6h5.2v1.5h-5.2z"/><path d="M20.4 9.6c1 0 1.8.3 2.4 1 .6.7.9 1.6.9 2.8v.5h-5.6c.1.7.3 1.2.7 1.5.3.3.8.5 1.4.5.4 0 .8-.1 1.1-.3.3-.2.5-.4.6-.7h1.7c-.2.8-.6 1.4-1.2 1.9-.6.4-1.4.6-2.3.6-1.2 0-2.2-.4-2.9-1.1-.7-.8-1-1.8-1-3.1 0-1.2.3-2.2 1-3 .6-.8 1.6-1.2 2.7-1.2h.5Zm-.1 1.5c-.5 0-.9.1-1.2.4-.3.3-.5.7-.6 1.2h3.5c0-.5-.2-.9-.5-1.2-.3-.3-.7-.4-1.2-.4Z"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/mahmoud-ali-mohammed-68b88a451" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z"/></svg>
+        </a></li>
+        <li><a href="https://wa.me/201149763176" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.3.1-.4l.5-.6c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9 1-.9 2.3s.9 2.6 1 2.8c.1.2 1.8 2.9 4.4 3.9 2.2.9 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+        </a></li>
+      </ul>
+    </div>
+
+    <span class="scroll-cue" aria-hidden="true">SCROLL <i></i></span>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SOCIAL MEDIA DESIGN</span><span>✳</span><span>PHOTO COMPOSITING</span><span>✳</span><span>AD CAMPAIGNS</span><span>✳</span><span>POSTERS</span><span>✳</span><span>ARABIC TYPOGRAPHY</span><span>✳</span><span>VISUAL IDENTITY</span><span>✳</span>
+      <span>SOCIAL MEDIA DESIGN</span><span>✳</span><span>PHOTO COMPOSITING</span><span>✳</span><span>AD CAMPAIGNS</span><span>✳</span><span>POSTERS</span><span>✳</span><span>ARABIC TYPOGRAPHY</span><span>✳</span><span>VISUAL IDENTITY</span><span>✳</span>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <svg class="wave" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <pattern id="scallop" width="110" height="44" patternUnits="userSpaceOnUse">
+          <path d="M0 44 Q27.5 0 55 44 Q82.5 0 110 44 Z" fill="#FF5A1F"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#scallop)"/>
+    </svg>
+
+    <div class="wrap">
+      <p class="eyebrow reveal">01 — INFO</p>
+      <h2 class="h2 reveal">About Me</h2>
+
+      <div class="about-grid">
+        <div class="about-en reveal">
+          <p>I'm <strong>Mahmoud Abo Taha</strong>, a graphic designer based in Sohag, Egypt. I've been designing for three years, mostly social media work: posts, ads and campaign visuals for pages and small projects.</p>
+          <p>I work in Photoshop and Illustrator. Most of what I make is photo compositing: cutting out, retouching and building one scene out of several photos, then setting Arabic or English type on top of it.</p>
+          <p>I design in Arabic and English, and I keep a page looking the same across a whole month of posts, so the feed reads as one thing instead of a pile of pictures.</p>
+          <p>I'm open to freelance work, and WhatsApp is the fastest way to reach me.</p>
+        </div>
+
+        <aside class="about-ar reveal" lang="ar" dir="rtl">
+          <h3>عني</h3>
+          <p>أنا <strong>محمود أبو طه</strong>، مصمم جرافيك من سوهاج في مصر. بشتغل في التصميم من ٣ سنين، وأغلب شغلي تصاميم سوشيال ميديا: بوستات وإعلانات وحملات كاملة لصفحات ومشاريع صغيرة.</p>
+          <p>بشتغل على فوتوشوب وإليستريتور، وأغلب تصاميمي تركيب صور: فصل وريتوش وبناء مشهد واحد من كذا صورة، وبعدها كتابة عربي أو إنجليزي فوق التصميم.</p>
+          <p>بصمم بالعربي والإنجليزي، وبحافظ على شكل الصفحة ثابت على مدار الشهر، عشان البروفايل يبان كأنه حاجة واحدة مش صور متفرقة.</p>
+          <p>متاح للشغل الحر، وأسرع طريقة للتواصل واتساب.</p>
+        </aside>
+      </div>
+
+      <div class="tools reveal">
+        <p class="tools-label">Tools I use</p>
+        <ul class="tool-list">
+          <li class="tool"><span class="tool-tile ps">Ps</span><span>Photoshop</span></li>
+          <li class="tool"><span class="tool-tile ai">Ai</span><span>Illustrator</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section work" id="work">
+    <svg class="wave wave-dark" aria-hidden="true" preserveAspectRatio="none">
+      <rect width="100%" height="100%" fill="url(#scallop)"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow reveal">02 — SELECTED WORK</p>
+      <h2 class="h2 reveal">Projects</h2>
+      <p class="lede reveal">Twelve projects from my Behance. Tap one to see the full set there.</p>
+
+      <div class="grid">
+        <a class="card reveal" href="https://www.behance.net/gallery/259413607/_" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="900" src="work-259413607.webp" alt="Social media designs for my own design service" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Social media</span>
+            <span class="card-title">محتاج تصاميم سوشيال ميديا تشد العين وتجيب لك عملاء؟</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/258125089/Broomrape-Agricultural-Awareness-Design" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="1125" src="work-258125089.webp" alt="Broomrape agricultural awareness poster" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Poster</span>
+            <span class="card-title">Broomrape — Agricultural Awareness Design</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/258108217/Fall-Armyworm" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="1125" src="work-258108217.webp" alt="Fall armyworm awareness design" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Poster</span>
+            <span class="card-title">Fall Armyworm</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/258106175/Ruminant-Nutrition" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="1125" src="work-258106175.webp" alt="Ruminant nutrition design" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Poster</span>
+            <span class="card-title">Ruminant Nutrition</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/256926195/October-1973-A-Visual-Tribute-to-Victory" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="1125" src="work-256926195.webp" alt="October 1973 visual tribute poster" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Poster</span>
+            <span class="card-title">October 1973 — A Visual Tribute to Victory</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/256095921/Veterinary-Social-Media-Campaign" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="1205" src="work-256095921.webp" alt="Veterinary social media campaign designs" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Campaign</span>
+            <span class="card-title">Veterinary Social Media Campaign</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/255585899/Creativa-Social-Media-Design-Campaign" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="507" src="work-255585899.webp" alt="Creativa social media design campaign" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Campaign</span>
+            <span class="card-title">Creativa — Social Media Design Campaign</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/249851469/Veterinary-Clinic-Social-Media-Campaign" target="_blank" rel="noopener">
+          <span class="card-img"><img width="808" height="632" src="work-249851469.webp" alt="Veterinary clinic social media campaign" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Campaign</span>
+            <span class="card-title">Veterinary Clinic Social Media Campaign</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/249849115/Medical-Social-Media-Design-" target="_blank" rel="noopener">
+          <span class="card-img"><img width="808" height="632" src="work-249849115.webp" alt="Medical social media designs" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Campaign</span>
+            <span class="card-title" lang="ar" dir="rtl">Medical Social Media Design — حملة سوشيال ميديا طبية</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/249819739/Creative-Eid-Al-Adha-Posts-Design" target="_blank" rel="noopener">
+          <span class="card-img"><img width="808" height="632" src="work-249819739.webp" alt="Eid al-Adha post designs" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Social media</span>
+            <span class="card-title">Creative Eid Al-Adha Posts Design</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/243460053/Portfolio-2025" target="_blank" rel="noopener">
+          <span class="card-img"><img width="808" height="632" src="work-243460053.webp" alt="Portfolio 2025 collection" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Collection</span>
+            <span class="card-title">Portfolio 2025</span>
+          </span>
+        </a>
+        <a class="card reveal" href="https://www.behance.net/gallery/239498891/_" target="_blank" rel="noopener">
+          <span class="card-img"><img width="900" height="900" src="work-239498891.webp" alt="Social media ad design" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-tag">Social media</span>
+            <span class="card-title" lang="ar" dir="rtl">إعلان سوشيال ميديا</span>
+          </span>
+        </a>
+      </div>
+
+      <a class="pill pill-solid reveal" href="https://www.behance.net/mahmoudmohamed844" target="_blank" rel="noopener">See everything on Behance →</a>
+    </div>
+  </section>
+
+  <!-- ============ WHAT I DO ============ -->
+  <section class="section doing" id="doing">
+    <svg class="wave" aria-hidden="true" preserveAspectRatio="none">
+      <rect width="100%" height="100%" fill="url(#scallop)"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow reveal">03 — WHAT I DO</p>
+      <h2 class="h2 reveal">The work I take on</h2>
+      <p class="lede reveal">No client logos on this page, because I'd rather show you the actual designs above. This is the kind of work I do.</p>
+
+      <ul class="doing-list">
+        <li class="doing-item reveal"><span class="num">01</span><h3>Social media posts</h3><p>Single posts and monthly sets that keep one look across the page.</p></li>
+        <li class="doing-item reveal"><span class="num">02</span><h3>Ad campaigns</h3><p>A full set of posts for one offer or service, in the same style.</p></li>
+        <li class="doing-item reveal"><span class="num">03</span><h3>Photo compositing</h3><p>Building one scene out of several photos: cutting out, retouching, lighting and shadows.</p></li>
+        <li class="doing-item reveal"><span class="num">04</span><h3>Posters and awareness designs</h3><p>Posters for screen or print, with Arabic type worked into the layout.</p></li>
+        <li class="doing-item reveal"><span class="num">05</span><h3>Visual identity basics</h3><p>Logo, colours and fonts for a small project that's just starting.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <svg class="wave wave-dark" aria-hidden="true" preserveAspectRatio="none">
+      <rect width="100%" height="100%" fill="url(#scallop)"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow reveal">04 — SAY HELLO</p>
+      <h2 class="h2 reveal">Contact Me</h2>
+      <p class="lede reveal">If you have a page, a campaign or a poster that needs designing, send me a message. Arabic or English, either is fine.</p>
+
+      <ul class="contact-pills">
+        <li class="reveal"><a class="pill" href="https://wa.me/201149763176" target="_blank" rel="noopener">WhatsApp · +20 114 976 3176</a></li>
+        <li class="reveal"><a class="pill" href="mailto:ma01149763176@gmail.com">ma01149763176@gmail.com</a></li>
+        <li class="reveal"><a class="pill" href="https://www.behance.net/mahmoudmohamed844" target="_blank" rel="noopener">Behance</a></li>
+        <li class="reveal"><a class="pill" href="https://www.linkedin.com/in/mahmoud-ali-mohammed-68b88a451" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li class="reveal"><a class="pill" href="https://www.facebook.com/share/1FKhuachE2/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Mahmoud Abo Taha · Graphic designer, Sohag, Egypt</p>
+  <a href="#top" data-nav class="to-top">Back to top ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
