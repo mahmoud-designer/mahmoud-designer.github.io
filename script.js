@@ -83,13 +83,17 @@ var cassette = document.getElementById('cassette');
 var status = document.getElementById('csStatus');
 if (!cassette) return;
 var BASE = 'https://everyayah.com/data/Minshawy_Murattal_128kbps/';
-var AYAT = ['002124', '002125', '002126', '002127', '002128', '002129',
-              '002130', '002131', '002132', '002133', '002134'];
+var AYAT = ['001001', '002124', '002125', '002126', '002127', '002128',
+              '002129', '002130', '002131', '002132', '002133', '002134'];
+var BASMALA = 'بسم الله الرحمن الرحيم';
 var idx = 0;
 var audio = null;
 var loading = false;
 function say(text) { if (status) status.textContent = text; }
-function ayahNo() { return String(parseInt(AYAT[idx].slice(3), 10)); }
+function trackLabel() {
+if (AYAT[idx] === '001001') return BASMALA;
+return 'آية ' + String(parseInt(AYAT[idx].slice(3), 10));
+}
 function fail() {
     loading = false;
     cassette.classList.remove('playing');
@@ -104,13 +108,13 @@ if (!audio) return null;
       loading = false;
       cassette.classList.add('playing');
       cassette.setAttribute('aria-pressed', 'true');
-      say('بتشتغل الآن · آية ' + ayahNo() + ' · Now playing');
+      say('بتشتغل الآن · ' + trackLabel() + ' · Now playing');
 });
     audio.addEventListener('pause', function () {
 if (audio.ended) return;
       cassette.classList.remove('playing');
       cassette.setAttribute('aria-pressed', 'false');
-      say('متوقفة · آية ' + ayahNo() + ' · Paused');
+      say('متوقفة · ' + trackLabel() + ' · Paused');
 });
     audio.addEventListener('waiting', function () { say('بتحمّل… · Loading…'); });
     audio.addEventListener('ended', function () {
