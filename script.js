@@ -54,8 +54,16 @@ var reach = Math.hypot(
 });
 });
 if ('serviceWorker' in navigator) {
+    var swReloading = false;
+    var swHadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      /* a new version just took over: reload once so the page runs the new files */
+      if (swReloading || !swHadController) return;
+      swReloading = true;
+      location.reload();
+    });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 });
 }
 var tBtn = document.getElementById('themeToggle');
@@ -90,6 +98,7 @@ var cassette = document.getElementById('cassette');
 var status = document.getElementById('csStatus');
 if (!cassette) return;
 var BASE = 'audio/';
+var AUDIO_V = '?v=4';
 var AYAT = ['001001', '002124', '002125', '002126', '002127', '002128',
               '002129', '002130', '002131', '002132', '002133', '002134'];
 var BASMALA = 'بسم الله الرحمن الرحيم';
@@ -127,7 +136,7 @@ if (audio.ended) return;
     audio.addEventListener('ended', function () {
 if (idx < AYAT.length - 1) {
         idx += 1;
-        audio.src = BASE + AYAT[idx] + '.mp3';
+        audio.src = BASE + AYAT[idx] + '.mp3' + AUDIO_V;
 var p = audio.play();
 if (p && p.catch) p.catch(fail);
 } else {
@@ -135,11 +144,11 @@ if (p && p.catch) p.catch(fail);
         cassette.setAttribute('aria-pressed', 'false');
         say('خلصت التلاوة · سورة البقرة ١٢٤–١٣٤ · Finished');
         idx = 0;
-        audio.src = BASE + AYAT[0] + '.mp3';
+        audio.src = BASE + AYAT[0] + '.mp3' + AUDIO_V;
 }
 });
     audio.addEventListener('error', fail);
-    audio.src = BASE + AYAT[0] + '.mp3';
+    audio.src = BASE + AYAT[0] + '.mp3' + AUDIO_V;
 return audio;
 }
 function toggle() {
