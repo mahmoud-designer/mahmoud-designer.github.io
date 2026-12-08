@@ -1,13 +1,15 @@
 (function () {
   'use strict';
-var started = Date.now();
+var started = Date.now(), loaderDone = false;
 function hideLoader() {
-var wait = Math.max(0, 900 - (Date.now() - started));
+  if (loaderDone) return;
+  loaderDone = true;
+  var wait = Math.max(0, 280 - (Date.now() - started));
     setTimeout(function () { document.body.classList.add('ready'); }, wait);
 }
-if (document.readyState === 'complete') hideLoader();
-else window.addEventListener('load', hideLoader);
-  setTimeout(hideLoader, 3200);
+if (document.readyState !== 'loading') hideLoader();
+else document.addEventListener('DOMContentLoaded', hideLoader);
+  setTimeout(hideLoader, 900);
 var items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
 var io = new IntersectionObserver(function (entries) {
