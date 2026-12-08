@@ -1,0 +1,34 @@
+name: Fix image paths
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  paths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point image references at the files in the repo root
+        run: |
+          set -euo pipefail
+          sed -i -E 's#src="assets/work/([^"]+)"#src="work-\1"#g; s#src="assets/([^"]+)"#src="\1"#g' index.html
+          grep -oE 'src="[^"]*\.webp"' index.html
+
+      - name: Commit if it changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "paths already correct"
+          else
+            git commit -m "Point image references at the repo root files"
+            git push
+          fi
