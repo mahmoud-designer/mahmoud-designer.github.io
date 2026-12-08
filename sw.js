@@ -1,6 +1,6 @@
 /* Mahmoud Abo Taha portfolio - offline service worker.
    Bump CACHE_VERSION when any precached file changes so updates reach the device. */
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE = 'mahmoud-portfolio-' + CACHE_VERSION;
 const ASSETS = [
   "./",
