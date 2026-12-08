@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
+<title>Refreshing the site…</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{background:#F3EEE5;color:#141414;font:16px/1.5 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+       display:grid;place-items:center;padding:24px;text-align:center}
+  p{margin:0;max-width:32ch}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF5A1F;margin-right:8px;vertical-align:middle;
+       animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (prefers-color-scheme:dark){body{background:#141414;color:#F3EEE5}}
+</style>
+</head>
+<body>
+<p id="msg"><span class="dot" aria-hidden="true"></span>Clearing the saved copy of this site…</p>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  function done() {
+    msg.innerHTML = '<span class="dot" aria-hidden="true"></span>Done. Opening the site…';
+    /* cache-busting query so the browser cannot reuse an old HTML copy */
+    location.replace('/?r=' + Date.now());
+  }
+  function clearCaches() {
+    if (!('caches' in window)) return Promise.resolve();
+    return caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    }).catch(function () {});
+  }
+  function unregister() {
+    if (!('serviceWorker' in navigator)) return Promise.resolve();
+    return navigator.serviceWorker.getRegistrations().then(function (regs) {
+      return Promise.all(regs.map(function (r) { return r.unregister(); }));
+    }).catch(function () {});
+  }
+  unregister().then(clearCaches).then(done, done);
+})();
+</script>
+</body>
+</html>
