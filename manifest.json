@@ -1,0 +1,18 @@
+{
+  "name": "Mahmoud Abo Taha — Graphic Designer",
+  "short_name": "Mahmoud Abo Taha",
+  "description": "Portfolio of Mahmoud Abo Taha, graphic designer in Sohag, Egypt: social media design, photo compositing, posters and campaigns in Arabic and English.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F3EEE5",
+  "theme_color": "#F3EEE5",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
