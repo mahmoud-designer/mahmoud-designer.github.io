@@ -51,6 +51,11 @@ var reach = Math.hypot(
       setTimeout(function () { wipe.classList.remove('run'); }, 780);
 });
 });
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+});
+}
 var tBtn = document.getElementById('themeToggle');
 function curTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 function paintBtn() {
@@ -82,7 +87,7 @@ else if (mq.addListener) mq.addListener(onMq);
 var cassette = document.getElementById('cassette');
 var status = document.getElementById('csStatus');
 if (!cassette) return;
-var BASE = 'https://everyayah.com/data/Minshawy_Mujawwad_192kbps/';
+var BASE = 'audio/';
 var AYAT = ['001001', '002124', '002125', '002126', '002127', '002128',
               '002129', '002130', '002131', '002132', '002133', '002134'];
 var BASMALA = 'بسم الله الرحمن الرحيم';
