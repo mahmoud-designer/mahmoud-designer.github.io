@@ -82,7 +82,7 @@ else if (mq.addListener) mq.addListener(onMq);
 var cassette = document.getElementById('cassette');
 var status = document.getElementById('csStatus');
 if (!cassette) return;
-var BASE = 'https://everyayah.com/data/Minshawy_Murattal_128kbps/';
+var BASE = 'https://everyayah.com/data/Minshawy_Mujawwad_192kbps/';
 var AYAT = ['001001', '002124', '002125', '002126', '002127', '002128',
               '002129', '002130', '002131', '002132', '002133', '002134'];
 var BASMALA = 'بسم الله الرحمن الرحيم';
