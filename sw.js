@@ -1,7 +1,7 @@
 /* Mahmoud Abo Taha portfolio - offline service worker.
    Bump CACHE_VERSION when any precached file changes. Bump AUDIO_VERSION too
    when the recitation files change, so a stale audio entry can never match. */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const AUDIO_VERSION = '?v=4';
 const CACHE = 'mahmoud-portfolio-' + CACHE_VERSION;
 
@@ -45,7 +45,14 @@ const ASSETS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS);
+      /* cache: 'reload' bypasses the browser's HTTP cache, so a new version
+         can never precache stale bytes from an older deploy */
+      return Promise.all(ASSETS.map(function (url) {
+        return fetch(new Request(url, { cache: 'reload' })).then(function (res) {
+          if (!res || (res.status !== 200 && res.type !== 'opaque')) throw new Error('precache failed: ' + url);
+          return cache.put(url, res);
+        });
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -64,6 +71,20 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
+  /* Pages: always try the network first so a deploy shows up on the next
+     visit, and fall back to the cached page when offline. */
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) { return hit || caches.match('./index.html'); });
+      })
+    );
+    return;
+  }
   event.respondWith(
     /* no ignoreSearch: the versioned audio URLs must match exactly */
     caches.match(req).then(function (hit) {
