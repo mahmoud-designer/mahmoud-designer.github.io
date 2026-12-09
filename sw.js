@@ -1,7 +1,7 @@
 /* Mahmoud Abo Taha portfolio - offline service worker.
    Bump CACHE_VERSION when any precached file changes. Bump AUDIO_VERSION too
    when the recitation files change, so a stale audio entry can never match. */
-const CACHE_VERSION = 'v10';
+const CACHE_VERSION = 'v11';
 const AUDIO_VERSION = '?v=5';
 const CACHE = 'mahmoud-portfolio-' + CACHE_VERSION;
 
@@ -35,6 +35,25 @@ const ASSETS = [
   './work-259655681.webp',
   './work-259655921.webp',
   './work-259413607.webp',
+  './work-237692973.webp',
+  './work-237256701.webp',
+  './work-236696975.webp',
+  './work-236682847.webp',
+  './work-236558881.webp',
+  './work-236557829.webp',
+  './work-236561121.webp',
+  './work-236559305.webp',
+  './work-236815079.webp',
+  './work-236560785.webp',
+  './work-236559723.webp',
+  './work-236560269.webp',
+  './work-236814623.webp',
+  './work-236814751.webp',
+  './work-236814437.webp',
+  './work-236559925.webp',
+  './work-233953439.webp',
+  './work-236560495.webp',
+  './work-233952593.webp',
   './fonts/bagel-latin-ext.woff2',
   './fonts/bagel-latin.woff2',
   './fonts/cairo-arabic.woff2',
