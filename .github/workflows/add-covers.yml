@@ -10,36 +10,53 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet --user pillow
       - name: Download and convert covers
         run: |
           set -e
-          dl() {
-            id="$1"; url="$2"; ext="${url##*.}"
-            curl -fsSL --retry 3 --retry-delay 2 -o "raw-$id.$ext" "$url"
-            ffmpeg -y -loglevel error -i "raw-$id.$ext" -vf "scale='min(900,iw)':-2" -c:v libwebp -quality 84 "work-$id.webp"
-            rm -f "raw-$id.$ext"
-            echo "done $id"
-            sleep 1
-          }
-          dl 237692973 "https://mir-s3-cdn-cf.behance.net/projects/max_808/415b18237692973.Y3JvcCwxOTE3LDE1MDAsOTAsMA.jpg"
-          dl 237256701 "https://mir-s3-cdn-cf.behance.net/projects/max_808/d5cfc9237256701.Y3JvcCwzODM1LDMwMDAsODUsMA.png"
-          dl 236696975 "https://mir-s3-cdn-cf.behance.net/project_modules/1400/94f8d7236696975.68f0e969751f9.png"
-          dl 236682847 "https://mir-s3-cdn-cf.behance.net/projects/max_808/21aaa3236682847.Y3JvcCwzODM1LDMwMDAsODUsMA.png"
-          dl 236558881 "https://mir-s3-cdn-cf.behance.net/projects/max_808/65d5ba236558881.Y3JvcCwzODM1LDMwMDAsODUsMA.jpg"
-          dl 236557829 "https://mir-s3-cdn-cf.behance.net/projects/max_808/a4e35b236557829.Y3JvcCwzODM1LDMwMDAsODUsMA.png"
-          dl 236561121 "https://mir-s3-cdn-cf.behance.net/projects/max_808/1af80f236561121.Y3JvcCwxNTAwLDExNzMsMCwxNjM.png"
-          dl 236559305 "https://mir-s3-cdn-cf.behance.net/projects/max_808/c22a09236559305.Y3JvcCwzODM1LDMwMDAsODUsMA.png"
-          dl 236815079 "https://mir-s3-cdn-cf.behance.net/project_modules/1400/c10455236815079.68f390e4ce949.png"
-          dl 236560785 "https://mir-s3-cdn-cf.behance.net/projects/max_808/439146236560785.Y3JvcCwxOTk5LDE1NjQsMCwyMTc.png"
-          dl 236559723 "https://mir-s3-cdn-cf.behance.net/projects/max_808/a0c7c6236559723.Y3JvcCwyMDg0LDE2MzAsMCwyMjY.png"
-          dl 236560269 "https://mir-s3-cdn-cf.behance.net/projects/max_808/98507b236560269.Y3JvcCwzMDAwLDIzNDYsMCwzMjY.png"
-          dl 236814623 "https://mir-s3-cdn-cf.behance.net/projects/max_808/929a77236814623.Y3JvcCwxMjgwLDEwMDEsMCwxMg.jpg"
-          dl 236814751 "https://mir-s3-cdn-cf.behance.net/project_modules/hd/43ae99236814751.68f38f2b718e7.jpg"
-          dl 236814437 "https://mir-s3-cdn-cf.behance.net/project_modules/hd/f68f3a236814437.68f38d313b91b.jpg"
-          dl 236559925 "https://mir-s3-cdn-cf.behance.net/projects/max_808/febc7b236559925.Y3JvcCwxOTE3LDE1MDAsMTY2LDA.png"
-          dl 233953439 "https://mir-s3-cdn-cf.behance.net/project_modules/1400/f33723233953439.68b977b08a2f0.png"
-          dl 236560495 "https://mir-s3-cdn-cf.behance.net/projects/max_808/4c300a236560495.Y3JvcCwzMDAwLDIzNDYsMCwzMjY.png"
-          dl 233952593 "https://mir-s3-cdn-cf.behance.net/project_modules/1400/e90120233952593.68b974b4859f4.png"
+          python3 - <<'PY'
+          import urllib.request, os, time
+          from PIL import Image
+          items = [
+            ("237692973", "https://mir-s3-cdn-cf.behance.net/projects/max_808/415b18237692973.Y3JvcCwxOTE3LDE1MDAsOTAsMA.jpg"),
+            ("237256701", "https://mir-s3-cdn-cf.behance.net/projects/max_808/d5cfc9237256701.Y3JvcCwzODM1LDMwMDAsODUsMA.png"),
+            ("236696975", "https://mir-s3-cdn-cf.behance.net/project_modules/1400/94f8d7236696975.68f0e969751f9.png"),
+            ("236682847", "https://mir-s3-cdn-cf.behance.net/projects/max_808/21aaa3236682847.Y3JvcCwzODM1LDMwMDAsODUsMA.png"),
+            ("236558881", "https://mir-s3-cdn-cf.behance.net/projects/max_808/65d5ba236558881.Y3JvcCwzODM1LDMwMDAsODUsMA.jpg"),
+            ("236557829", "https://mir-s3-cdn-cf.behance.net/projects/max_808/a4e35b236557829.Y3JvcCwzODM1LDMwMDAsODUsMA.png"),
+            ("236561121", "https://mir-s3-cdn-cf.behance.net/projects/max_808/1af80f236561121.Y3JvcCwxNTAwLDExNzMsMCwxNjM.png"),
+            ("236559305", "https://mir-s3-cdn-cf.behance.net/projects/max_808/c22a09236559305.Y3JvcCwzODM1LDMwMDAsODUsMA.png"),
+            ("236815079", "https://mir-s3-cdn-cf.behance.net/project_modules/1400/c10455236815079.68f390e4ce949.png"),
+            ("236560785", "https://mir-s3-cdn-cf.behance.net/projects/max_808/439146236560785.Y3JvcCwxOTk5LDE1NjQsMCwyMTc.png"),
+            ("236559723", "https://mir-s3-cdn-cf.behance.net/projects/max_808/a0c7c6236559723.Y3JvcCwyMDg0LDE2MzAsMCwyMjY.png"),
+            ("236560269", "https://mir-s3-cdn-cf.behance.net/projects/max_808/98507b236560269.Y3JvcCwzMDAwLDIzNDYsMCwzMjY.png"),
+            ("236814623", "https://mir-s3-cdn-cf.behance.net/projects/max_808/929a77236814623.Y3JvcCwxMjgwLDEwMDEsMCwxMg.jpg"),
+            ("236814751", "https://mir-s3-cdn-cf.behance.net/project_modules/hd/43ae99236814751.68f38f2b718e7.jpg"),
+            ("236814437", "https://mir-s3-cdn-cf.behance.net/project_modules/hd/f68f3a236814437.68f38d313b91b.jpg"),
+            ("236559925", "https://mir-s3-cdn-cf.behance.net/projects/max_808/febc7b236559925.Y3JvcCwxOTE3LDE1MDAsMTY2LDA.png"),
+            ("233953439", "https://mir-s3-cdn-cf.behance.net/project_modules/1400/f33723233953439.68b977b08a2f0.png"),
+            ("236560495", "https://mir-s3-cdn-cf.behance.net/projects/max_808/4c300a236560495.Y3JvcCwzMDAwLDIzNDYsMCwzMjY.png"),
+            ("233952593", "https://mir-s3-cdn-cf.behance.net/project_modules/1400/e90120233952593.68b974b4859f4.png")
+          ]
+          for pid, url in items:
+              ext = url.rsplit(".", 1)[-1]
+              raw = "raw-" + pid + "." + ext
+              urllib.request.urlretrieve(url, raw)
+              im = Image.open(raw)
+              if im.mode == "P":
+                  im = im.convert("RGBA" if "transparency" in im.info else "RGB")
+              elif im.mode in ("LA", "RGBA"):
+                  im = im.convert("RGBA")
+              else:
+                  im = im.convert("RGB")
+              if im.width > 900:
+                  im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
+              im.save("work-" + pid + ".webp", "WEBP", quality=84, method=6)
+              os.remove(raw)
+              print(pid, im.size)
+              time.sleep(1)
+          PY
       - name: Commit covers
         run: |
           git config user.name "github-actions[bot]"
